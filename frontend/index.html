@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Woven Pants Factory · AI Inventory</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ LOGIN VIEW ============ -->
+<div id="login-view" class="login-layout d-none">
+  <section class="login-brand">
+    <div class="brand-top">
+      <span class="brand-mark"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+      <div>
+        <div class="brand-name">Smart Woven Pants Factory</div>
+        <div class="brand-sub">AI INVENTORY</div>
+      </div>
+    </div>
+
+    <div class="brand-copy">
+      <span class="pill-lime">FACTORY OPERATIONS / PILOT</span>
+      <h1>From material<br>to movement.</h1>
+      <p>Track materials for woven pants production, from goods receipt to approved stock movement.</p>
+    </div>
+
+    <div class="weave" aria-hidden="true"></div>
+
+    <div class="brand-foot">
+      <span>MATERIAL CONTROL / 01</span>
+      <span>SMART WOVEN SYSTEMS</span>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="eyebrow">INVENTORY WORKSPACE</div>
+      <h2>Sign in</h2>
+      <p class="text-muted-2">Use your factory account to access the inventory workspace.</p>
+
+      <div id="login-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <label class="form-label" for="login-username">Username or email</label>
+        <input class="form-control" id="login-username" name="username" autocomplete="username"
+               placeholder="Enter your username or email" required>
+
+        <label class="form-label mt-3" for="login-password">Password</label>
+        <div class="input-group">
+          <input type="password" class="form-control" id="login-password" name="password"
+                 autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="btn btn-eye" type="button" id="toggle-password" aria-label="Show password">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <button class="btn btn-brand w-100 mt-4" type="submit" id="login-submit">
+          <span class="btn-label">Sign in</span> <i class="bi bi-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="role-note">
+        <i class="bi bi-lock"></i> Your assigned role determines your access.
+      </div>
+    </div>
+    <div class="login-foot">Smart Woven Pants Factory · Pilot workspace</div>
+  </section>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-view" class="app-shell d-none">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="brand-top">
+      <span class="brand-mark"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+      <div>
+        <div class="brand-name">Smart Woven</div>
+        <div class="brand-sub">AI INVENTORY</div>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a href="#/dashboard" data-route="dashboard"><i class="bi bi-grid"></i> <span>Dashboard</span></a>
+      <a href="#/inventory" data-route="inventory"><i class="bi bi-box-seam"></i> <span>Inventory</span></a>
+      <a href="#/transactions" data-route="transactions"><i class="bi bi-arrow-left-right"></i> <span>Store Transactions</span></a>
+      <a href="#/ai" data-route="ai"><i class="bi bi-stars"></i> <span>AI &amp; Approval Center</span></a>
+      <a href="#/users" data-route="users" id="nav-users" class="d-none"><i class="bi bi-people"></i> <span>Users</span></a>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="store-card">
+        <i class="bi bi-house-door"></i>
+        <div>
+          <div class="store-name">Main Store</div>
+          <div class="store-sub">Single warehouse</div>
+        </div>
+      </div>
+      <button id="signout-btn" class="signout-btn" type="button">
+        <i class="bi bi-box-arrow-right"></i> Sign out
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <button class="btn btn-menu d-lg-none" id="menu-btn" type="button" aria-label="Open menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <nav class="crumb" aria-label="Breadcrumb">
+          <span>Workspace</span><span class="sep">/</span><strong id="crumb-page">Dashboard</strong>
+        </nav>
+      </div>
+      <span class="role-chip"><i class="bi bi-lock"></i><span id="role-chip-text">Role</span></span>
+    </header>
+
+    <main id="page" class="page" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- ============ SHARED MODAL ============ -->
+<div class="modal fade" id="app-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" id="app-modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="app-modal-title"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="app-modal-body"></div>
+      <div class="modal-footer" id="app-modal-footer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div id="toast-root" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/login.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/inventory.js"></script>
+<script src="js/pages/transactions.js"></script>
+<script src="js/pages/ai.js"></script>
+<script src="js/pages/users.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
