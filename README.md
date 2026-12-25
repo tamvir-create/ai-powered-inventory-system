@@ -193,3 +193,7 @@ Menus and buttons follow the logged-in role. The backend still enforces every ru
 - AI agents never write to the database. They only read and advise.
 - Only approved transactions change stock.
 - Editing an approved Knowledge Base answer sends it back to draft.
+
+## Demo
+
+[![Watch the AI Inventory System demo](Design/YouTube_Thumbnail.jpg)](https://www.youtube.com/watch?v=J2t2w-1D2vs&list=PLZWJpJRnAeYk)
